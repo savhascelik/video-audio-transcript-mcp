@@ -1,9 +1,10 @@
 {
   "name": "video-audio-transcript-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for transcribing TikTok, Instagram Reels, YouTube (even with captions off), SoundCloud, MP3/WAV/M4A audio, extracting on-screen video OCR & viral hooks, and auditing GEO/llms.txt.",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
   "author": "Saffet Hascelik (https://github.com/savhascelik)",
   "repository": {
     "type": "git",
@@ -47,7 +48,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "npm run build && node --test dist/test/*.test.js"
+    "test": "npm run build && node --experimental-strip-types --test test/*.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1"

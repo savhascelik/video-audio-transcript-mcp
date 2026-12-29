@@ -1,23 +1,44 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createMcpServer } from '../src/index.js';
-import { runApifyActor } from '../src/apifyClient.js';
+import { createMcpServer } from '../dist/index.js';
+import { runApifyActor } from '../dist/apifyClient.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = join(__dirname, '..', '..');
+const REPO_ROOT = join(__dirname, '..');
 
-describe('video-audio-transcript-mcp protocol, polling & security tests', () => {
+describe('video-audio-transcript-mcp protocol, stdio process, polling & security tests', () => {
+  it('compiles entrypoint directly to dist/index.js and boots over real OS stdio subprocess (Glama / Docker parity)', async () => {
+    const entryPath = join(REPO_ROOT, 'dist', 'index.js');
+    assert.equal(existsSync(entryPath), true, 'dist/index.js must exist at root of dist/');
+
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [entryPath],
+      env: { PATH: process.env.PATH || '' }
+    });
+    const client = new Client({ name: 'stdio-e2e-test', version: '1.0.1' }, { capabilities: {} });
+
+    await client.connect(transport);
+    try {
+      const { tools } = await client.listTools();
+      assert.equal(tools.length, 5, 'Real stdio subprocess must return all 5 tools');
+    } finally {
+      await client.close();
+    }
+  });
+
   it('lists all 5 annotated MCP tools over InMemoryTransport even without APIFY_TOKEN', async () => {
     const prev = process.env.APIFY_TOKEN;
     delete process.env.APIFY_TOKEN;
     try {
       const server = createMcpServer();
-      const client = new Client({ name: 'test-client', version: '1.0.0' }, { capabilities: {} });
+      const client = new Client({ name: 'test-client', version: '1.0.1' }, { capabilities: {} });
       const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
       await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
 
@@ -61,7 +82,7 @@ describe('video-audio-transcript-mcp protocol, polling & security tests', () => 
       }
     });
 
-    const client = new Client({ name: 'test-client', version: '1.0.0' }, { capabilities: {} });
+    const client = new Client({ name: 'test-client', version: '1.0.1' }, { capabilities: {} });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
 
