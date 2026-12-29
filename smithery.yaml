@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Personal Apify API Token (includes $5/month free platform credit at https://console.apify.com/settings/integrations).
+      maxTotalChargeUsd:
+        type: number
+        title: Max Charge Per Run (USD)
+        description: Optional per-run spending cap in USD for pay-per-event safety.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        APIFY_TOKEN: config.apifyToken,
+        ...(config.maxTotalChargeUsd ? { APIFY_MAX_TOTAL_CHARGE_USD: String(config.maxTotalChargeUsd) } : {})
+      }
+    })
+  exampleConfig:
+    apifyToken: "apify_api_example_token_replace_me"
+    maxTotalChargeUsd: 1.0

@@ -1,0 +1,59 @@
+{
+  "name": "video-audio-transcript-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for transcribing TikTok, Instagram Reels, YouTube (even with captions off), SoundCloud, MP3/WAV/M4A audio, extracting on-screen video OCR & viral hooks, and auditing GEO/llms.txt.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Saffet Hascelik (https://github.com/savhascelik)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savhascelik/video-audio-transcript-mcp.git"
+  },
+  "homepage": "https://github.com/savhascelik/video-audio-transcript-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/savhascelik/video-audio-transcript-mcp/issues"
+  },
+  "bin": {
+    "video-audio-transcript-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SKILL.md",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "video-transcript",
+    "audio-transcript",
+    "tiktok-transcript",
+    "instagram-reels-transcript",
+    "youtube-transcript",
+    "speech-to-text",
+    "srt",
+    "video-ocr",
+    "llms-txt",
+    "claude",
+    "cursor",
+    "apify"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
