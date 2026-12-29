@@ -130,7 +130,7 @@ Copy [`SKILL.md`](./SKILL.md) into `~/.claude/skills/video-audio-transcript/SKIL
 
 ## Custom Pipelines, Bulk Volume & Enterprise Contact
 
-Need custom n8n / Make / Clay workflows, dedicated high-concurrency endpoints, or custom B2B / social data pipelines? Open an [Issue](https://github.com/savhascelik/video-audio-transcript-mcp/issues) or browse the full tool suite on [**Apify Store (@tweezing)**](https://apify.com/tweezing).
+Need custom n8n / Make / Clay workflows, dedicated high-concurrency endpoints, or custom B2B / social data pipelines? Email [**support@tweezing.app**](mailto:support@tweezing.app), open an [Issue](https://github.com/savhascelik/video-audio-transcript-mcp/issues), or browse the full tool suite on [**Apify Store (@tweezing)**](https://apify.com/tweezing).
 
 ## License
 
